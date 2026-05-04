@@ -2,70 +2,59 @@
 
 {% block title %}Spendly — Track Every Rupee{% endblock %}
 
-{% block head %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css', v='1.0') }}">
-{% endblock %}
-
 {% block content %}
 
 <section class="hero">
-    <h1 class="hero-title">
-        <div>Track every rupee.</div>
-        <div class="highlight">Know where it goes.</div>
-    </h1>
-
-    <p class="hero-subtitle">
-        Spendly helps you log expenses, spot patterns, and stay<br>
-        on budget — without the spreadsheet headache.
-    </p>
-
-    <div class="hero-actions">
-        <a href="{{ url_for('register') }}" class="btn-primary">Create free account</a>
-        <button type="button" class="btn-secondary" id="openModalBtn">See how it works</button>
+    <div class="hero-inner">
+        <div class="hero-badge">Personal Finance Tracker</div>
+        <h1 class="hero-title">
+            Know where your<br>
+            <em>money goes</em>
+        </h1>
+        <p class="hero-subtitle">
+            Log expenses, understand your spending patterns,
+            and take control of your financial life —
+            one transaction at a time.
+        </p>
+        <div class="hero-actions">
+            <a href="{{ url_for('register') }}" class="btn-primary">Start tracking free</a>
+            <a href="{{ url_for('login') }}" class="btn-ghost">Sign in</a>
+        </div>
     </div>
-
-    <div class="hero-dashboard">
-        <div class="dashboard-header">
-            <span class="dashboard-dot red"></span>
-            <span class="dashboard-dot yellow"></span>
-            <span class="dashboard-dot green"></span>
-        </div>
-
-        <div class="dashboard-grid">
-            <div class="dashboard-card">
-                <div class="label">This month</div>
-                <div class="value">₹18,240</div>
-                <div class="change negative">+12% vs last</div>
+    <div class="hero-visual">
+        <div class="mock-card">
+            <div class="mock-card-header">
+                <span class="mock-label">March 2026</span>
+                <span class="mock-total">₹12,450</span>
             </div>
-            <div class="dashboard-card">
-                <div class="label">Budget left</div>
-                <div class="value">₹6,760</div>
-                <div class="change positive">43% remaining</div>
-            </div>
-            <div class="dashboard-card">
-                <div class="label">Transactions</div>
-                <div class="value">34</div>
-                <div class="label" style="margin-top: 0.25rem;">this month</div>
-            </div>
-        </div>
-
-        <div class="dashboard-section">
-            <div class="dashboard-row">
-                <span class="category">Food</span>
-                <div class="bar-track">
-                    <div class="bar food" style="width: 75%"></div>
+            <div class="mock-bars">
+                <div class="mock-bar-row">
+                    <span class="mock-cat">Bills</span>
+                    <div class="mock-bar-track">
+                        <div class="mock-bar" style="width: 72%"></div>
+                    </div>
+                    <span class="mock-amt">₹4,500</span>
                 </div>
-            </div>
-            <div class="dashboard-row">
-                <span class="category">Travel</span>
-                <div class="bar-track">
-                    <div class="bar travel" style="width: 50%"></div>
+                <div class="mock-bar-row">
+                    <span class="mock-cat">Food</span>
+                    <div class="mock-bar-track">
+                        <div class="mock-bar mock-bar-2" style="width: 52%"></div>
+                    </div>
+                    <span class="mock-amt">₹3,200</span>
                 </div>
-            </div>
-            <div class="dashboard-row">
-                <span class="category">Bills</span>
-                <div class="bar-track">
-                    <div class="bar bills" style="width: 40%"></div>
+                <div class="mock-bar-row">
+                    <span class="mock-cat">Health</span>
+                    <div class="mock-bar-track">
+                        <div class="mock-bar mock-bar-3" style="width: 33%"></div>
+                    </div>
+                    <span class="mock-amt">₹2,050</span>
+                </div>
+                <div class="mock-bar-row">
+                    <span class="mock-cat">Transport</span>
+                    <div class="mock-bar-track">
+                        <div class="mock-bar mock-bar-4" style="width: 28%"></div>
+                    </div>
+                    <span class="mock-amt">₹1,800</span>
                 </div>
             </div>
         </div>
@@ -99,50 +88,5 @@
         <a href="{{ url_for('register') }}" class="btn-primary">Create free account</a>
     </div>
 </section>
-
-<!-- Video Modal -->
-<div class="modal-overlay" id="videoModal">
-    <div class="modal-content">
-        <button class="modal-close" id="closeModalBtn">&times;</button>
-        <div class="video-container">
-            <iframe id="videoFrame" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-        </div>
-    </div>
-</div>
-
-<script>
-(function() {
-    const modal = document.getElementById('videoModal');
-    const openBtn = document.getElementById('openModalBtn');
-    const closeBtn = document.getElementById('closeModalBtn');
-    const videoFrame = document.getElementById('videoFrame');
-    const videoUrl = 'https://www.youtube.com/embed/lN5tLx2_7HQ'; // Replace with your video ID
-
-    function openModal() {
-        modal.classList.add('active');
-        videoFrame.src = videoUrl + '?autoplay=1';
-    }
-
-    function closeModal() {
-        modal.classList.remove('active');
-        videoFrame.src = ''; // Stop video by clearing src
-    }
-
-    openBtn.addEventListener('click', openModal);
-    closeBtn.addEventListener('click', closeModal);
-    modal.addEventListener('click', function(e) {
-        if (e.target === modal) {
-            closeModal();
-        }
-    });
-
-    // Close on Escape key
-    document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape' && modal.classList.contains('active')) {
-            closeModal();
-        }
-    });
-})();
-</script>
 
 {% endblock %}
